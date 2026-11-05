@@ -1,6 +1,6 @@
 # Plan de desarrollo — SGP
 
-Documento de planificación y estado del proyecto. El detalle de requisitos está en `docs/formato_ieee830.md` y el índice de documentación en `README.md`.
+Documento de planificación y estado del proyecto. El detalle de requisitos está en `docs/plan/formato_ieee830.md` y el índice de documentación en `README.md`.
 
 ## 1. Objetivo
 

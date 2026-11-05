@@ -492,9 +492,9 @@ pnpm run test:regresion        # Suite funcional 10x10
 
 ### Proyecto
 - [Plan de desarrollo](plan.md)
-- [Requisitos IEEE 830](docs/formato_ieee830.md) — funcionalidades, RF/RNF, apendices y matriz RF↔F↔modulo↔prueba
+- [Requisitos IEEE 830](docs/plan/formato_ieee830.md) — funcionalidades, RF/RNF, apéndices A–E y matriz RF↔F↔CU↔módulo↔prueba
 - [Diseno tecnico](docs/diseno-tecnico.md) — arquitectura, decisiones y estructura del codigo
-- [Modelos UML](docs/modelos-uml.drawio) — casos de uso, clases, secuencias, estados, despliegue y ER (+ [flujo actual](docs/diagrama.drawio))
+- [Modelos UML](docs/modelos-uml.drawio) — clases, secuencias, estados, despliegue y ER; [casos de uso](docs/plan/casos-uso.drawio) (+ [flujo actual](docs/diagrama.drawio))
 - [Mockups e interfaz](docs/mockups.md) — capturas reales por rol (español, movil)
 - [Nueva interfaz](docs/diseno/nueva-interfaz.md) — direccion, tokens, rutas, componentes y verificacion visual
 - [Modelo de datos](docs/modelo-datos.md) — ER y diccionario de las 11 tablas

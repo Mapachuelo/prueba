@@ -39,7 +39,7 @@ Esta skill se activa automaticamente en cada sesion. Sus reglas aplican a todas 
 
 - **Memoria entre sesiones:** Al final de cada sesion, guardar en `.agents/notes/memory.md` la informacion relevante sobre la funcionalidad del software desarrollada o modificada. Solo lo que otro agente en una sesion futura necesitaria saber para continuar el trabajo: estado actual, decisiones tomadas, estructura creada, bugs conocidos, y pendientes.
 - **Documentacion nueva:** Guardarla en la carpeta `docs/`. Cada tema en una subcarpeta diferente. Si hay coincidencia entre temas, hacer referencias cruzadas con enlaces relativos. No duplicar carpetas: por ejemplo, usar `docs/podman/` en vez de separar por `docs/podman/` y `docs/podman-compose/`.
-- **README.md:** Debe contener enlaces a toda la documentacion dentro de `docs/`. Actualizarlo siempre que haya cambios de despliegue, con instrucciones paso a paso segun el formato de `docs/formato_ieee830.md` y las plataformas disponibles.
+- **README.md:** Debe contener enlaces a toda la documentacion dentro de `docs/`. Actualizarlo siempre que haya cambios de despliegue, con instrucciones paso a paso segun el formato de `docs/plan/formato_ieee830.md` y las plataformas disponibles.
 - **Arquitectura:** Al iniciar la infraestructura del software, crear o actualizar `.agents/skills/architecture.md` con las tecnologias, comandos de ejecucion, pruebas, y convenciones del proyecto.
 - **Diseno:** La guia vigente es `docs/diseno/nueva-interfaz.md`. Cualquier cambio de UI debe leer tambien `.agents/skills/diseno-sgp/SKILL.md`. No crear una segunda guia visual ni duplicar tokens.
 

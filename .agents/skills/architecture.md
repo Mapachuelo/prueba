@@ -102,12 +102,15 @@ sgp/
 │       ├── architecture.md   # Este archivo
 │       ├── contexto.md       # Reglas del agente
 │       └── diseno-sgp/       # Reglas operativas de diseno
-├── docs/                     # Documentacion plana (un tema por archivo)
-│   ├── formato_ieee830.md    # Requisitos + apendices A/B/C
+├── docs/                     # Documentacion (plan vigente y archivo historico)
+│   ├── plan/                 # Documentacion vigente
+│   │   ├── formato_ieee830.md    # Requisitos + apendices A/B/C/D/E
+│   │   └── casos-uso.drawio      # Diagrama UML de casos de uso
+│   ├── old/                  # Versiones anteriores congeladas
 │   ├── diseno-tecnico.md     # Arquitectura y decisiones
 │   ├── diseno/               # Sistema de diseno vigente
 │   ├── diagrama.drawio       # Flujo de trabajo (pagina "Flujo actual")
-│   ├── modelos-uml.drawio    # Casos de uso, clases, secuencias, estados, despliegue, ER
+│   ├── modelos-uml.drawio    # Clases, secuencias, estados, despliegue, ER
 │   ├── mockups.md            # Capturas reales por rol (ES/EN, movil)
 │   ├── modelo-datos.md       # ER + diccionario de datos
 │   ├── plan-pruebas.md       # Estrategia, matriz y cobertura

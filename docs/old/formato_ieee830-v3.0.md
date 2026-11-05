@@ -1,5 +1,7 @@
 # Especificación de Requisitos de Software (IEEE 830)
 
+> **Versión 3.0 congelada (archivo histórico).** No editar. La versión vigente está en [`../plan/formato_ieee830.md`](../plan/formato_ieee830.md). El diagrama de casos de uso de esta versión se conserva en [`casos-uso-v1.drawio`](casos-uso-v1.drawio).
+
 **Sistema de Gestión de Peluquería (SGP)**
 
 | Campo | Valor |

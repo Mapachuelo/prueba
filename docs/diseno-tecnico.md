@@ -31,7 +31,7 @@ Pod sgp-db
 | Diagrama | Archivo | Página |
 |----------|---------|--------|
 | Flujo de trabajo actualizado (cliente/empleado/admin) | `docs/diagrama.drawio` | Flujo actual |
-| Casos de uso | `docs/modelos-uml.drawio` | Casos de uso |
+| Casos de uso | `docs/plan/casos-uso.drawio` | Casos de uso |
 | Clases del dominio | `docs/modelos-uml.drawio` | Clases |
 | Secuencia Reserva → QR | `docs/modelos-uml.drawio` | Secuencia reserva |
 | Secuencia Validación → Cobro | `docs/modelos-uml.drawio` | Secuencia check-in |
@@ -39,7 +39,7 @@ Pod sgp-db
 | Despliegue (pods y red) | `docs/modelos-uml.drawio` | Despliegue |
 | Modelo entidad-relación | `docs/modelos-uml.drawio` | Modelo ER |
 
-Los diagramas se regeneran con `node scripts/generar-drawio.js` (idempotente; agrega la página "Flujo actual" si no existe y reescribe `modelos-uml.drawio`).
+Los diagramas se regeneran con `node scripts/generar-drawio.js` (idempotente; escribe `docs/plan/casos-uso.drawio`, reescribe `modelos-uml.drawio` con las 6 páginas restantes y agrega la página "Flujo actual" a `diagrama.drawio` si no existe).
 
 ## 3. Decisiones de diseño relevantes
 
@@ -90,7 +90,7 @@ db/init.sql          19 tablas + seeds + migraciones idempotentes
 ## 6. Referencias
 
 - `README.md` — operación, endpoints y reglas de negocio.
-- `docs/formato_ieee830.md` — requisitos y trazabilidad.
+- `docs/plan/formato_ieee830.md` — requisitos y trazabilidad.
 - `docs/modelo-datos.md` — modelo ER y diccionario de datos.
 - `docs/mockups.md` — interfaz por rol.
 - `docs/plan-pruebas.md` — verificación y calidad.

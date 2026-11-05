@@ -54,7 +54,7 @@ function diagrama(nombre, id, celdas, ancho = 1200, alto = 900) {
 }
 
 function archivoDrawio(paginas) {
-  return `<mxfile host="app.diagrams.net" modified="2026-09-27T00:00:00.000Z" agent="SGP" version="24.7.17" type="device">${paginas.join('')}</mxfile>`;
+  return `<mxfile host="app.diagrams.net" modified="2026-11-03T00:00:00.000Z" agent="SGP" version="24.7.17" type="device">${paginas.join('')}</mxfile>`;
 }
 
 function tituloPagina(celdas, texto) {
@@ -133,45 +133,101 @@ function paginaFlujoActual() {
 // ---------------- Paginas UML ----------------
 function paginaCasosDeUso() {
   const c = [];
-  tituloPagina(c, 'Casos de uso');
-  const cliente = actor(c, 60, 220, 'Cliente');
-  const empleado = actor(c, 60, 520, 'Empleado');
-  const admin = actor(c, 60, 830, 'Administrador');
 
-  const casosCliente = [
-    'Registrarse',
-    'Verificar cuenta (OTP)',
-    'Iniciar sesion',
-    'Reservar cita',
-    'Ver reservas (kanban)',
-    'Descargar QR',
-    'Cancelar reserva',
-    'Editar perfil',
-  ].map((t, i) => elipse(c, 320, 120 + i * 70, 220, 46, t));
-  const casosEmpleado = [
-    'Ver citas del dia',
-    'Validar QR',
-    'Registrar cobro',
-    'Gestionar disponibilidad',
-    'Editar perfil',
-  ].map((t, i) => elipse(c, 640, 300 + i * 70, 220, 46, t));
-  const casosAdmin = [
-    'Ver KPIs y timeline',
-    'Planificador de horarios',
-    'Gestionar empleados',
-    'Gestionar servicios',
-    'Gestionar sedes',
-    'Configurar jornadas',
-    'Ver reportes',
-    'Moderar clientes',
-    'Ver logs',
-    'Validar QR y cobro',
-  ].map((t, i) => elipse(c, 960, 100 + i * 70, 240, 46, t));
+  const borde = 'rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8B5E3C;verticalAlign=top;align=center;fontSize=14;fontStyle=1;fontColor=#2D2420;spacingTop=8;';
+  nodo(c, 170, 24, 700, 26, 'SGP — Sistema de Gestión de Peluquería', 'text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;fontColor=#2D2420;');
+  nodo(c, 170, 60, 1120, 1120, '', borde);
 
-  casosCliente.forEach((id) => flecha(c, cliente, id));
-  casosEmpleado.forEach((id) => flecha(c, empleado, id));
-  casosAdmin.forEach((id) => flecha(c, admin, id));
-  return diagrama('Casos de uso', 'casosUso', c, 1300, 1000);
+  const banda = (x, y, w, h, titulo) => {
+    nodo(c, x, y - 24, 320, 20, titulo, 'text;html=1;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;fontColor=#6F6157;');
+    return nodo(c, x, y, w, h, '', 'rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF6F1;strokeColor=#D9C9BA;dashed=1;');
+  };
+
+  banda(195, 100, 740, 330, 'Cliente');
+  banda(195, 456, 740, 330, 'Empleado');
+  banda(195, 812, 740, 330, 'Administrador');
+  banda(960, 100, 290, 400, 'Integraciones');
+
+  const estiloCaso = 'ellipse;whiteSpace=wrap;html=1;fillColor=#F5E8DC;strokeColor=#C4883C;fontColor=#2D2420;fontSize=9;';
+  const casoUso = (x, y, w, h, id, nombre, rf) => nodo(c, x, y, w, h,
+    `<b>${id}</b><br>${nombre}<br><font style="font-size:8px;color:#6F6157">${rf}</font>`, estiloCaso);
+
+  const W = 210;
+  const H = 52;
+
+  const cu = {};
+  const definir = (x, y, id, nombre, rf) => { cu[id] = casoUso(x, y, W, H, id, nombre, rf); };
+
+  definir(210, 116, 'CU-01', 'Registrarse', 'RF1');
+  definir(210, 194, 'CU-02', 'Verificar cuenta (OTP)', 'RF13');
+  definir(210, 272, 'CU-03', 'Iniciar sesión', 'RF0');
+  definir(210, 350, 'CU-10', 'Editar perfil y preferencias', 'RF1 · RF17');
+  definir(460, 116, 'CU-04', 'Consultar catálogo y sedes', 'RF18 · RF6');
+  definir(460, 194, 'CU-05', 'Reservar cita', 'RF2');
+  definir(460, 272, 'CU-06', 'Consultar disponibilidad', 'RF9');
+  definir(710, 116, 'CU-07', 'Pagar en línea', 'RF15');
+  definir(710, 194, 'CU-08', 'Ver mis citas', 'RF8');
+  definir(710, 272, 'CU-09', 'Cancelar reserva', 'RF8');
+
+  definir(210, 517, 'CU-11', 'Ver panel del día', 'RF10');
+  definir(210, 595, 'CU-12', 'Validar QR y llegada', 'RF3');
+  definir(210, 673, 'CU-13', 'Registrar cobro', 'RF4');
+  definir(460, 517, 'CU-16', 'Gestionar disponibilidad', 'RF9');
+  definir(460, 595, 'CU-14', 'Generar QR de pago', 'RF15');
+  definir(460, 673, 'CU-15', 'Iniciar y finalizar', 'RF3');
+  definir(710, 517, 'CU-17', 'Reportar imprevisto', 'RF9');
+  definir(710, 595, 'CU-18', 'Reembolsar pago', 'RF15');
+  definir(710, 673, 'CU-19', 'Gestionar mis servicios', 'RF16');
+
+  definir(210, 828, 'CU-29', 'Validar QR y cobrar', 'RF3 · RF4');
+  definir(210, 906, 'CU-20', 'Ver dashboard', 'RF11');
+  definir(210, 984, 'CU-21', 'Planificar horarios', 'RF11 · RF9');
+  definir(210, 1062, 'CU-22', 'Gestionar equipo', 'RF7 · RF16');
+  definir(460, 828, 'CU-23', 'Gestionar catálogo', 'RF11');
+  definir(460, 906, 'CU-24', 'Gestionar sedes', 'RF6');
+  definir(460, 984, 'CU-25', 'Editar presentación', 'RF14');
+  definir(710, 828, 'CU-26', 'Ver reportes', 'RF5');
+  definir(710, 906, 'CU-27', 'Ver logs', 'RF12');
+  definir(710, 984, 'CU-28', 'Moderar clientes', 'RF11');
+
+  const sistema = (y, id, nombre, rf) => nodo(c, 985, y, 240, 64,
+    `<b>${id}</b><br>${nombre}<br><font style="font-size:8px;color:#6F6157">${rf}</font>`, estiloCaso);
+  cu['CU-30'] = sistema(140, 'CU-30', 'Conciliar webhook de pago', 'RF15');
+  cu['CU-31'] = sistema(240, 'CU-31', 'Enviar OTP y notificaciones', 'RF13');
+  cu['CU-32'] = sistema(340, 'CU-32', 'Mostrar mapas y geocodificar', 'RF6 · RF8');
+
+  const cliente = actor(c, 60, 236, 'Cliente');
+  const empleado = actor(c, 60, 550, 'Empleado');
+  const admin = actor(c, 60, 941, 'Administrador');
+  const wompi = actor(c, 1320, 142, 'Wompi');
+  const brevo = actor(c, 1320, 242, 'Brevo');
+  const osm = actor(c, 1320, 342, 'OpenStreetMap');
+
+  nodo(c, 960, 520, 290, 130,
+    '<b>Leyenda</b><br><font style="font-size:9px">«include»: comportamiento obligatorio del caso base.<br>«extend»: comportamiento opcional que amplía el caso base.</font>',
+    'rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D9C9BA;align=left;verticalAlign=top;fontSize=10;fontColor=#2D2420;spacingLeft=8;spacingTop=6;');
+
+  const asociacion = 'edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#8C7B70;';
+  const dependencia = 'edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;strokeColor=#8C7B70;fontColor=#6F6157;fontSize=9;';
+
+  const enlazar = (origen, destinos) => destinos.forEach((id) => flecha(c, origen, cu[id], '', asociacion));
+
+  enlazar(cliente, ['CU-01', 'CU-02', 'CU-03', 'CU-04', 'CU-05', 'CU-06', 'CU-07', 'CU-08', 'CU-09', 'CU-10']);
+  enlazar(empleado, ['CU-03', 'CU-11', 'CU-12', 'CU-13', 'CU-14', 'CU-15', 'CU-16', 'CU-17', 'CU-18', 'CU-19']);
+  enlazar(admin, ['CU-03', 'CU-20', 'CU-21', 'CU-22', 'CU-23', 'CU-24', 'CU-25', 'CU-26', 'CU-27', 'CU-28', 'CU-29']);
+  enlazar(wompi, ['CU-30']);
+  enlazar(brevo, ['CU-31']);
+  enlazar(osm, ['CU-32']);
+
+  flecha(c, cu['CU-01'], cu['CU-02'], '«include»', dependencia);
+  flecha(c, cu['CU-05'], cu['CU-04'], '«include»', dependencia);
+  flecha(c, cu['CU-05'], cu['CU-06'], '«include»', dependencia);
+  flecha(c, cu['CU-17'], cu['CU-18'], '«include»', dependencia);
+  flecha(c, cu['CU-07'], cu['CU-05'], '«extend»', dependencia);
+  flecha(c, cu['CU-09'], cu['CU-08'], '«extend»', dependencia);
+  flecha(c, cu['CU-14'], cu['CU-13'], '«extend»', dependencia);
+
+  return diagrama('Casos de uso', 'casosUso', c, 1400, 1240);
 }
 
 function paginaClases() {
@@ -398,9 +454,14 @@ function paginaEr() {
 }
 
 // ---------------- Salida ----------------
+const rutaCasos = path.join(RAIZ, 'docs', 'plan', 'casos-uso.drawio');
+fs.mkdirSync(path.dirname(rutaCasos), { recursive: true });
+fs.writeFileSync(rutaCasos, archivoDrawio([paginaCasosDeUso()]), 'utf8');
+console.log('Generado', rutaCasos, 'con 1 pagina');
+
 const rutaUml = path.join(RAIZ, 'docs', 'modelos-uml.drawio');
+fs.mkdirSync(path.dirname(rutaUml), { recursive: true });
 const paginas = [
-  paginaCasosDeUso(),
   paginaClases(),
   paginaSecuenciaReserva(),
   paginaSecuenciaCheckin(),

@@ -77,7 +77,7 @@ Exclusiones de cobertura: `src/config/**`, `src/docs/**`, `src/integrations/**` 
 | RNF5 Mantenibilidad | cobertura, lint y la propia estructura de pruebas |
 | Integración Brevo | unitarias `mailer.test.js` (200→`ok`, 401→`error`, sin key→`no-configurado`) y estado en `/api/healthcheck` |
 
-La matriz completa RF ↔ F ↔ módulo ↔ prueba está en `docs/formato_ieee830.md` (Apéndice C).
+La matriz completa RF ↔ F ↔ CU ↔ módulo ↔ prueba está en `docs/plan/formato_ieee830.md` (Apéndice E).
 
 ## 4. Entornos y datos
 

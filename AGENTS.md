@@ -111,8 +111,9 @@ podman kube play sgp-app-pod.yaml --network sgp-net
 Leer las carpetas `.agents/`, `docs/` y `plan.md` para entender el proyecto a fondo:
 
 - `plan.md` — plan de desarrollo y estado por fases.
-- `docs/formato_ieee830.md` — requisitos, apéndices A/B/C y matriz de trazabilidad.
-- `docs/diseno-tecnico.md` y `docs/modelos-uml.drawio` — arquitectura, UML y ER.
+- `docs/plan/formato_ieee830.md` — requisitos, apéndices A–E y matriz de trazabilidad.
+- `docs/plan/casos-uso.drawio` — diagrama UML de casos de uso. `docs/diseno-tecnico.md` y `docs/modelos-uml.drawio` — arquitectura, UML y ER.
+- `docs/old/` — versiones anteriores congeladas de la documentación.
 - `docs/diseno/nueva-interfaz.md` — dirección visual, tokens, shell, componentes, motion y verificación.
 - `docs/mockups.md` y `docs/img/` — capturas por rol (español, móvil).
 - `docs/modelo-datos.md` — diccionario de datos y correspondencia con UML.
